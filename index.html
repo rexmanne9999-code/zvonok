@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Звонок</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+         padding: 0 16px; background: #0b1120; color: #f8fafc; font: 18px -apple-system, system-ui, sans-serif; }
+  a { display: block; margin: 16px 0; padding: 18px 24px; border-radius: 16px; background: #16a34a; color: #fff;
+      text-decoration: none; font-weight: 800; font-size: 22px; }
+  p { color: #94a3b8; font-size: 15px; }
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+  // Номер приходит после знака # и на сервер не отправляется.
+  var n = (location.hash || "").slice(1).replace(/[^0-9+]/g, "");
+  var m = document.getElementById("m");
+  if (n) {
+    var a = document.createElement("a");
+    a.href = "tel:" + n;
+    a.textContent = "📞 Позвонить " + n;
+    var p = document.createElement("p");
+    p.textContent = "После звонка закройте эту вкладку и вернитесь в навигатор.";
+    m.appendChild(a);
+    m.appendChild(p);
+    location.href = "tel:" + n;
+  } else {
+    m.textContent = "Номер не указан.";
+  }
+</script>
+</body>
+</html>
